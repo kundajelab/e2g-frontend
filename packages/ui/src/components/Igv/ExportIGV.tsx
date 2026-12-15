@@ -14,6 +14,7 @@ import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import { useAtom } from "jotai";
 import IGVBrowser, { IGVBrowserHandle } from "./IGVBrowser";
 import { BGZip } from "igv-utils";
+import { originalTrackUrl } from "./igvTrackSource";
 
 const exclusionFn = (track: any) => {
   return !["wig", "annotation", "interact"].includes(track.type) || track.format === "refgene";
@@ -48,6 +49,13 @@ const ExportIGVSession: React.FC<{
         continue;
       }
       track.order = i;
+      // Store the original IGVF URL, not the /api/tracks/igvf proxy URL (the
+      // format we forced for the proxy is re-derived on import).
+      const originalUrl = originalTrackUrl(track.url);
+      if (originalUrl !== track.url) {
+        track.url = originalUrl;
+        delete track.format;
+      }
       const correspondingTrack = tracksSet.find(t => t.trackUrl === track.url);
       track.metadata = {
         cellTypeID: correspondingTrack?.cellTypeID || "unknown",
@@ -78,7 +86,7 @@ const ExportIGVSession: React.FC<{
         cellTypeName: track.metadata?.cellTypeName || track.name.split(" - ")[0] || "Unknown",
         study: track.metadata?.study || "Imported",
         studyUrl: "",
-        trackUrl: track.url,
+        trackUrl: originalTrackUrl(track.url),
         trackType: track.metadata?.trackType || inferTrackType(track.url),
         model: track.metadata?.model || null,
         color: track.color,
