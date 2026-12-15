@@ -154,20 +154,20 @@ function HelpBoxPanel({ fai, url, label, external = false }: HelpBoxPanelProps):
 
 const BROWSER_EXAMPLES = [
   {
-    label: "ENCODE-rE2G in 1458 cell types and tissues from ENCODE (Gschwind* et al. 2026)",
+    label: "ENCODE-rE2G in 1458 cell types and tissues from ENCODE (Gschwind et al. 2026)",
     url: "https://www.nature.com/articles/s41586-026-10781-4",
   },
   {
-    label: "scE2G in 46 cell types from cell lines, blood, and pancreas (Sheth*, Qiu* et al. 2025)",
-    url: "https://www.biorxiv.org/content/10.1101/2024.11.23.624931v1",
+    label: "scE2G in 46 cell types from cell lines, blood, and pancreas (Sheth et al. 2026)",
+    url: "https://www.nature.com/articles/s41588-026-02695-8",
   },
   {
     label: "scE2G in 90 cell types from the developing heart (Ma*, Conley* et al. 2025)",
     url: "https://pubmed.ncbi.nlm.nih.gov/39606363/",
   },
   {
-    label: "scE2G in 10 cell types from the coronary artery (Amrute et al. 2024)",
-    url: "https://www.medrxiv.org/content/10.1101/2024.11.13.24317257v1",
+    label: "scE2G in 10 cell types from the coronary artery (Amrute et al. 2026)",
+    url: "https://www.nature.com/articles/s41586-026-11275-z",
   },
 ];
 
