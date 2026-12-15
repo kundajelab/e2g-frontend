@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState, forwardRef, useImperativeHandle } f
 import igv from "igv";
 import { useAtom } from "jotai";
 import ITrackInfo from "./ITrackInfo";
+import { igvTrackSource } from "./igvTrackSource";
 
 export interface IGVBrowserHandle {
   getBrowser: () => any;
@@ -135,10 +136,13 @@ const IGVBrowser = forwardRef<
     // Add new tracks
     for (const [index, track] of newTracks.entries()) {
       if (!oldTracks.some(t => t.trackUrl === track.trackUrl)) {
-        // Load the track based on its trackType
+        // Load the track based on its trackType. IGVF files go through the
+        // backend (see igvTrackSource), with an explicit format.
+        const source = igvTrackSource(track.trackUrl, track.trackType);
         const trackConfig = {
           name: `${createTrackName(track)} - ${track.trackType}`,
-          url: track.trackUrl,
+          url: source.url,
+          ...(source.format ? { format: source.format } : {}),
           height: 100,
           color: track.color,
           order: index,
@@ -171,8 +175,9 @@ const IGVBrowser = forwardRef<
     // Remove old tracks
     for (const track of oldTracks) {
       if (!newTracks.some(t => t.trackUrl === track.trackUrl)) {
+        const loadedUrl = igvTrackSource(track.trackUrl, track.trackType).url;
         const trackToRemove = browserRef.current.trackViews.find(
-          (trackView: any) => trackView.track.url === track.trackUrl
+          (trackView: any) => trackView.track.url === loadedUrl
         );
 
         if (trackToRemove) {
