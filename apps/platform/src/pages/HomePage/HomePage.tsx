@@ -158,6 +158,10 @@ const BROWSER_EXAMPLES = [
     url: "https://www.nature.com/articles/s41586-026-10781-4",
   },
   {
+    label: "ENCODE-rE2G in 2325 samples of 679 cell types and tissues from ENCODE4 (IGVF)",
+    url: "https://data.igvf.org/search/?type=PredictionSet&software.title=ENCODE-rE2G",
+  },
+  {
     label: "scE2G in 46 cell types from cell lines, blood, and pancreas (Sheth et al. 2026)",
     url: "https://www.nature.com/articles/s41588-026-02695-8",
   },
